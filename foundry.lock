@@ -1,0 +1,11 @@
+{
+  "lib/forge-std": {
+    "rev": "dc647cc030d9d65910d8f1172a0cde48d7106e32"
+  },
+  "lib/reactive-lib-omni": {
+    "rev": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8"
+  },
+  "lib/v4-core": {
+    "rev": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6"
+  }
+}
