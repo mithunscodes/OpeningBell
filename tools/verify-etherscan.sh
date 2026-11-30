@@ -5,11 +5,11 @@
 #
 # Run from the root of the OpeningBell repo:
 #   export ETHERSCAN_API_KEY=<your key from etherscan.io/myapikey>
-#   bash verify-basescan.sh
+#   bash tools/verify-etherscan.sh
 #
 # One Etherscan API key covers both chains (Etherscan API V2).
 # Constructor arguments below were read from Blockscout's verified records.
-set -u
+# (no "set -u": macOS ships bash 3.2, which breaks on empty arrays with it)
 
 : "${ETHERSCAN_API_KEY:?Set ETHERSCAN_API_KEY first}"
 
@@ -25,7 +25,7 @@ v() { # chain address contract [constructor-args]
   if forge verify-contract "$addr" "$name" \
        --chain "$chain" --verifier etherscan --etherscan-api-key "$ETHERSCAN_API_KEY" \
        --compiler-version v0.8.30+commit.73712a01 --num-of-optimizations 200 --evm-version cancun \
-       "${extra[@]}" --watch; then
+       ${extra[@]+"${extra[@]}"} --watch; then
     ok=$((ok+1))
   else
     fail=$((fail+1)); failed+=("$chain $addr $name")
@@ -70,7 +70,7 @@ v $U 0x5E61Ad5f07de8E8c6438036FC7315Ebf783c4Ba2 src/venue/MockToken.sol:MockToke
 
 echo
 echo "Verified: $ok   Failed: $fail"
-for f in "${failed[@]}"; do echo "  FAILED: $f"; done
+for f in ${failed[@]+"${failed[@]}"}; do echo "  FAILED: $f"; done
 if [ "$fail" -gt 0 ]; then
   echo
   echo "If a failure says 'bytecode does not match', the source changed after that contract was deployed."

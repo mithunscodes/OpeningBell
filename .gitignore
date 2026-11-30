@@ -12,3 +12,4 @@ web/dist/
 web/node_modules/
 web/public/deployments.local.json
 lcov.info
+.DS_Store
