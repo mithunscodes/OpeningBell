@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "4-59/5 13-23 * * 1-5"
   workflow_dispatch:
+    inputs:
+      stale_after:
+        description: "Post a bell up to this many seconds old (default 21600 = 6 h). Use 172800 to catch up a missed bell; the delay is still logged."
+        required: false
+        default: "21600"
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
         env:
           BELL_PRIVATE_KEY: ${{ secrets.BELL_PRIVATE_KEY }}
           BELL_LOG: ${{ github.workspace }}/live-log/bells.json
+          BELL_STALE_AFTER: ${{ inputs.stale_after || '21600' }}
         run: npx tsx src/bell.ts
 
       - name: Save the bell log
