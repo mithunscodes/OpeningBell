@@ -135,6 +135,13 @@ export function latestBell(s: Session, now: number): Bell | undefined {
   if (now >= s.end + CLOSE_SETTLE_S && s.lastTime >= s.end - 60) {
     return { status: CLOSED, at: s.end, price: s.last };
   }
+  // Before the next open the source already describes the coming session, but its last price is still
+  // the previous session's close (regularMarketTime a second or so after the closing bell). That close
+  // is the latest bell, so a run that comes late, after the source rolled over, can still post it.
+  if (now < s.start && s.lastTime < s.start && s.lastTime > s.start - 4 * 86400) {
+    const at = s.lastTime - (s.lastTime % 60);
+    if (now >= at + CLOSE_SETTLE_S) return { status: CLOSED, at, price: s.last };
+  }
   return undefined;
 }
 
