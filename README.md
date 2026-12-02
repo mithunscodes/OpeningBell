@@ -12,11 +12,19 @@ same moment. Reactive names the same gap in its own
 [Robinhood Chain post](https://blog.reactive.network/reactivexrobinhood/): stock tokens trade around
 the clock, the stocks behind them do not.
 
-This is already real money. Robinhood's stock tokens traded **$15 billion in their first 100 days**
-([Finance Magnates, 13 Oct 2026](https://www.financemagnates.com/fintech/robinhood-puts-stock-token-trading-at-15-billion-as-its-blockchain-turns-100-days/)) and Kraken's xStocks passed
-**$25 billion** in transaction volume ([Kraken, 19 Feb 2026](https://blog.kraken.com/product/xstocks/25-billion-in-total-transaction-volume)), while the stocks behind them trade about
-**32.5 of the week's 168 hours** ([RedStone's COO in crypto.news, 18 Sep 2026](https://crypto.news/tokenized-stocks-face-24-7-pricing-gap-redstone-coo/)). Every
-close, weekend and overnight gap in the other 135 hours is a window for the pools to be picked off.
+This already happens. Over the last weekend of August 2026, with NYSE shut, AMC's stock token on
+Robinhood Chain traded as high as **$166.86** while AMC had closed Friday at **$2.59**, and the HIMS token hit
+**$132.64** against a **$28.84** close (4.6x). Both fell back to the real price after Monday's open
+([Bankless](https://www.bankless.com/read/the-stock-paired-memecoin-squeeze-is-a-lie),
+[The Defiant](https://x.com/DefiantNews/status/2094488965411922069)). It is not a corner case: **59%** of
+Robinhood Chain's $3.68 billion of stock-token DEX volume from 24 Sep to 23 Oct 2026 traded outside regular
+US market hours ([Crypto Briefing](https://cryptobriefing.com/robinhood-chain-stock-tokens-after-hours-trading/)),
+and across hundreds of stock tokens the median gap to the real share price was **0.11%** while NYSE was open but
+**0.93%** while it was shut, with 1 bar in 10 more than **3.9%** away
+([Bitquery, Nov 2026](https://bitquery.io/blog/tokenized-stocks-api-price-feed)). Synthetix met the same
+problem by freezing its stock synths outright while markets were closed
+([SCCP-83](https://sips.synthetix.io/sccp/sccp-83)); OpeningBell switches modes instead. In its closed mode a
+pool only holds liquidity within 15% of the last real close, so it cannot be traded at 4.6x.
 
 OpeningBell puts the stock exchange's hours on-chain. A Reactive Network contract watches the
 exchange's state and, in a single reactive transaction, switches the token's pools on Base Sepolia

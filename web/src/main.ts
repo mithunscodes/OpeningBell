@@ -1109,13 +1109,16 @@ async function loadNight(): Promise<void> {
   const last = night.prints[night.prints.length - 1];
   const drop = ((Number(last.price) / close - 1) * 100).toFixed(1).replace("-", "") + "%";
 
-  const teaser = $("night-link");
-  teaser.textContent = "See a real night replayed: " + night.title.split(",")[0] + " opened " + drop + " lower ↓";
-  teaser.hidden = false;
-
   const venuesIn = VENUES.filter((v) => night.twins[v] && night.safe[v]);
   // The exact sum of both raids, rounded once ($54,908.76), so it matches the README and docs/CLAIMS.md.
   const total = venuesIn.reduce((sum, v) => sum + BigInt(night.twins[v]!.taken), 0n);
+  const teaser = $("night-link");
+  teaser.textContent = "▶ Watch a real " + night.title.split(",")[0] + " night: " + usd(total) + " taken from normal pools, $0 from ours";
+  teaser.hidden = false;
+  teaser.onclick = (e) => {
+    e.preventDefault();
+    $("real").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   $("night-tag").textContent = night.title + ", replayed";
   $("night-headline").replaceChildren(
     "Opened " + drop + " lower: ",
