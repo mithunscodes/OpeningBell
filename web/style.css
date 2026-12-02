@@ -339,3 +339,12 @@ a.real-more { display: inline; color: var(--muted); }
 .code-icon { font-family: var(--mono); font-size: 16px; color: var(--accent); }
 .night-link { padding: 10px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: 18px; }
 .stake + .stake { margin-top: 8px; }
+.part { margin: 44px 0 14px; }
+.part h2 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 8px; }
+.part-n { font: 700 14px/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; padding: 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.part p { color: var(--muted); font-size: 18px; max-width: 72ch; }
+.live-bell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 16px; padding: 12px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--good) 55%, transparent); background: color-mix(in srgb, var(--good) 8%, transparent); color: var(--ink); text-decoration: none; font-size: 16px; }
+.live-bell:hover { border-color: var(--good); }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px 1px var(--good); }
+.live-k { font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--good); }
+.live-price { font: 700 22px/1.1 var(--mono); }

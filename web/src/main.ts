@@ -1242,6 +1242,18 @@ async function loadRealBell(): Promise<void> {
     $("bell-headline").textContent = (b.bell === "open" ? "Opening bell" : "Closing bell") + " at $" + b.price + ", " + when(Date.parse(b.at));
     $("bell-proof").replaceChildren("Every bell with its switch times is listed ", el("a", { href: "#bell-log" }, "below"), ". " + next);
   }
+  const strip = $("live-bell");
+  if (b) {
+    const sec = (v?: { seconds: number; exact: boolean }) => (!v ? "?" : v.exact ? v.seconds.toFixed(1) : "≈ " + Math.round(v.seconds)) + " s";
+    strip.replaceChildren(
+      el("span", { class: "live-dot" }, ""),
+      el("span", { class: "live-k" }, "Automatic · NYSE is " + (market.open ? "open" : "closed")),
+      el("span", {}, "Last real bell: " + (b.bell === "open" ? "open, " : "close, ") + when(Date.parse(b.at)) + " New York"),
+      el("strong", { class: "live-price" }, "NVIDIA $" + b.price),
+      el("span", {}, "Base re-priced in " + sec(b.switched.base) + ", Unichain in " + sec(b.switched.unichain) + ". Nobody pressed anything."),
+    );
+    strip.hidden = false;
+  }
   $("real").hidden = false;
   renderBellLog(bells, market.next ? "the " + market.next.bell + ", " + when(market.next.ms) + " New York" : undefined);
 }

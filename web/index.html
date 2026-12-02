@@ -33,6 +33,7 @@
         <h1>A stock token that knows when the market is shut.</h1>
         <p>NVIDIA stops trading at 4pm. Its token never does. One <strong>Reactive</strong> contract switches its
           pools on <strong>Base</strong> and <strong>Unichain</strong> in about two seconds.</p>
+        <a id="live-bell" class="live-bell" href="#auto" hidden></a>
         <p class="stake"><strong>Last August, with NYSE shut, AMC's stock token on Robinhood Chain traded at $166.86.
           AMC had closed Friday at $2.59.</strong> HIMS hit 4.6&times; its real price. Both crashed back at Monday's open.
           <a href="https://www.bankless.com/read/the-stock-paired-memecoin-squeeze-is-a-lie" target="_blank" rel="noopener">Source</a></p>
@@ -61,10 +62,53 @@
       </aside>
     </section>
 
+    <header class="part" id="auto">
+      <h2><span class="part-n">Part 1</span> It runs by itself</h2>
+      <p>Every trading day NVIDIA's real opening and closing bell is posted on-chain at the real price. Nobody presses
+        anything: one Reactive contract re-prices the pools on Base and Unichain within seconds, so a raider who arrives
+        after the switch gets nothing (0 of 19 in a live race).</p>
+    </header>
+
+    <section class="panel real" id="real" hidden>
+      <h2>Real market <span id="bell-state" class="tag"></span></h2>
+      <div class="real-row">
+        <div class="real-item">
+          <span class="night-k">The real bell</span>
+          <strong id="bell-headline" class="real-big"></strong>
+          <span id="bell-proof" class="night-tx"></span>
+          <a class="real-more" href="https://github.com/mithunscodes/OpeningBell#the-real-bell" target="_blank" rel="noopener">Details</a>
+        </div>
+        <div class="real-item" id="real-night" hidden>
+          <span id="night-tag" class="night-k"></span>
+          <strong id="night-headline" class="real-big"></strong>
+          <span id="night-proof" class="night-tx"></span>
+          <span class="real-more"><button id="night-replay" type="button" class="ghost">Replay the open</button>
+            <a href="https://github.com/mithunscodes/OpeningBell#a-real-night-replayed" target="_blank" rel="noopener">Details</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel bell-log" id="bell-log" hidden>
+      <h2>On the real market <span id="bell-log-tag" class="tag"></span></h2>
+      <p id="bell-log-sum" class="bell-log-sum"></p>
+      <div class="bell-log-wrap">
+        <table class="bell-table">
+          <thead><tr><th>Bell (New York)</th><th>Real price</th><th>Base switched</th><th>Unichain switched</th></tr></thead>
+          <tbody id="bell-rows"></tbody>
+        </table>
+      </div>
+      <p class="note">Real NVIDIA bells, posted to the live system at NVIDIA's real price (Yahoo Finance). Switch times are counted from the bell's exchange event, on each chain's own clock. Full log: <a href="https://github.com/mithunscodes/OpeningBell/blob/live-log/bells.json" target="_blank" rel="noopener">bells.json</a>.</p>
+    </section>
+
+    <header class="part" id="play">
+      <h2><span class="part-n">Part 2</span> Try it yourself</h2>
+      <p>You are the exchange and the raider: ring the bell, watch the clock, then try to raid a pool. Watching works without a wallet.</p>
+    </header>
+
     <div class="stage">
       <section class="panel exchange" id="step-1">
         <h2><span class="step">1</span>Play the exchange <span class="cue">your move</span></h2>
-        <p class="note demo-note">A demo market that any visitor can move. The real NYSE bell is under Real market below.</p>
+        <p class="note demo-note">A demo market that any visitor can move. The real NYSE bell is in Part 1 above.</p>
         <div class="board">
           <div class="board-top">
             <span class="ticker">NVDA<small>/USD</small></span>
@@ -136,37 +180,6 @@
     <section class="panel pools" id="step-3">
       <h2><span class="step">3</span>Raid the pools <span class="cue">your move</span></h2>
       <div id="venues" class="venues"></div>
-    </section>
-
-    <section class="panel real" id="real" hidden>
-      <h2>Real market <span id="bell-state" class="tag"></span></h2>
-      <div class="real-row">
-        <div class="real-item">
-          <span class="night-k">The real bell</span>
-          <strong id="bell-headline" class="real-big"></strong>
-          <span id="bell-proof" class="night-tx"></span>
-          <a class="real-more" href="https://github.com/mithunscodes/OpeningBell#the-real-bell" target="_blank" rel="noopener">Details</a>
-        </div>
-        <div class="real-item" id="real-night" hidden>
-          <span id="night-tag" class="night-k"></span>
-          <strong id="night-headline" class="real-big"></strong>
-          <span id="night-proof" class="night-tx"></span>
-          <span class="real-more"><button id="night-replay" type="button" class="ghost">Replay the open</button>
-            <a href="https://github.com/mithunscodes/OpeningBell#a-real-night-replayed" target="_blank" rel="noopener">Details</a></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel bell-log" id="bell-log" hidden>
-      <h2>On the real market <span id="bell-log-tag" class="tag"></span></h2>
-      <p id="bell-log-sum" class="bell-log-sum"></p>
-      <div class="bell-log-wrap">
-        <table class="bell-table">
-          <thead><tr><th>Bell (New York)</th><th>Real price</th><th>Base switched</th><th>Unichain switched</th></tr></thead>
-          <tbody id="bell-rows"></tbody>
-        </table>
-      </div>
-      <p class="note">Real NVIDIA bells, posted to the live system at NVIDIA's real price (Yahoo Finance). Switch times are counted from the bell's exchange event, on each chain's own clock. Full log: <a href="https://github.com/mithunscodes/OpeningBell/blob/live-log/bells.json" target="_blank" rel="noopener">bells.json</a>.</p>
     </section>
 
     <section class="panel video" id="video">
