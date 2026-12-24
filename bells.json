@@ -970,5 +970,32 @@
     },
     "reacted": "0x02215efaab8fcb0091de26fd53b30b77570d91cacb8ac6e0353e05f3e3ba72fb",
     "closed": "0x06837e6ab8a4d1d4f50746e5790b7c5114173e76ba9a2d9cada14c359b8b5ef4"
+  },
+  {
+    "bell": "open",
+    "at": "2026-12-24T14:30:00Z",
+    "price": "140.03",
+    "source": "Yahoo Finance",
+    "seq": "325",
+    "posted": {
+      "tx": "0x67dfdba02f26b3ec3d1e9be4fb5dfb656e122b1cfce87e437d410dfb61b8cc61",
+      "block": "76004013",
+      "time": "2026-12-24T14:31:11.400Z",
+      "afterBellS": 71
+    },
+    "switched": {
+      "base": {
+        "tx": "0x78078d5be7d08d55068e4b17fb3676d6316d48a3da286e53bb7cd5b18039e762",
+        "seconds": 1.4,
+        "exact": true
+      },
+      "unichain": {
+        "tx": "0x98e7d178e0942dcaba65ea1f57ec6d9f7eba4239704e15604931fd9d99dd5510",
+        "seconds": 2.6,
+        "exact": false
+      }
+    },
+    "reacted": "0xfee01bb1515109999b67c28bbafda048d0459eaaba27bd3b544b298623bb9812",
+    "closed": "0x17a757fe4759a7600a2bd74747a2f183738f81bc1d141ded2827ab5d9d27f9ee"
   }
 ]
